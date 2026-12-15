@@ -1,0 +1,459 @@
+/* Barra de navegación */
+
+.header {
+    width: 100%;
+    background-color: #F4E8D5;
+    border-radius: 0 0 20px 20px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+}
+
+/* Logo de la barra de navegación */
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-logo img {
+    width: 130px;
+    height: auto;
+}
+
+.navbar-logo span {
+    font-size: 25px;
+    font-weight: bold;
+    color: #7A431F;
+}
+
+/* Menú de navegación */
+
+.navbar-menu {
+    display: flex;
+    gap: 35px;
+}
+
+.navbar-menu a {
+    text-decoration: none;
+    color: #3B2418;
+    font-size: 17px;
+}
+
+/* Enlace activo */
+
+.navbar-menu a.active {
+    color: #B9652A;
+    font-weight: bold;
+}
+
+/* Iconos de navegación */
+
+.navbar-icons {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.icono-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7A431F;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.icono-nav:hover {
+    color: #B9652A;
+    transform: scale(1.1);
+}
+
+
+/* Body Section
+Seccion principal */
+
+.inicio-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding: 60px;
+}
+
+/* Texto izquierda */
+
+.inicio-hero-texto {
+    flex: 1;
+    text-align: center;
+}
+
+.inicio-hero-texto h1 {
+    color: #7A431F;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.inicio-hero-texto p {
+    color: #3B2418;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Imagen panadero */
+
+.inicio-hero-imagen {
+    flex: 1;
+}
+
+.inicio-hero-imagen img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+
+/* Tarjeta disponibilidad 
+Esquina inferior derecha */
+
+.inicio-hero-imagen {
+    position: relative;
+}
+
+.disponibilidad {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background-color: #FFF8ED;
+    padding: 12px 16px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.disponibilidad span {
+    color: #3B2418;
+    font-weight: bold;
+}
+
+.disponibilidad p {
+    color: #B9652A;
+    margin-top: 5px;
+}
+
+/* ---- 
+
+/* Botones del hero  */
+
+.inicio-hero-botones {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-top: 25px;
+}
+
+/* Boton comprar Ahora */
+
+.btn-comprar {
+    background-color: #B9652A;
+    color: #FFFFFF;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-comprar:hover {
+    background-color: #7A431F;
+}
+
+/* Boton ver Productos */
+
+.btn-productos {
+    background-color: transparent;
+    color: #7A431F;
+    border: 2px solid #7A431F;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-productos:hover {
+    background-color: #7A431F;
+    color: #FFFFFF;
+}
+
+-----------------
+
+/* Section productos destacados */
+
+.productos-destacados {
+    padding: 40px 60px 60px;
+    background-color: #F4E8D5;
+}
+
+.productos-destacados h2 {
+    text-align: center;
+    color: #7A431F;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+/* Distribucion de productos */
+
+.productos-destacados-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* Tarjetas de productos */
+
+.producto-destacado {
+    background-color: #FFF8ED;
+    padding: 12px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
+}
+
+.producto-destacado img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* =============
+
+
+/* ========================================
+   DISEÑO RESPONSIVE
+   TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+
+    /* Barra de navegación */
+
+    .navbar {
+        padding: 18px 25px;
+    }
+
+    .navbar-logo img {
+        width: 100px;
+    }
+
+    .navbar-logo span {
+        font-size: 21px;
+    }
+
+    .navbar-menu {
+        gap: 18px;
+    }
+
+    .navbar-menu a {
+        font-size: 15px;
+    }
+
+    .navbar-icons {
+        gap: 15px;
+    }
+
+    /* Sección principal */
+
+    .inicio-hero {
+        padding: 40px 25px;
+        gap: 25px;
+    }
+
+    .inicio-hero-texto h1 {
+        font-size: 32px;
+    }
+
+    .inicio-hero-texto p {
+        font-size: 16px;
+    }
+
+    .inicio-hero-imagen img {
+        height: 330px;
+    }
+
+    .inicio-hero-botones {
+        gap: 20px;
+    }
+
+    /* Productos destacados */
+
+    .productos-destacados {
+        padding: 35px 25px;
+    }
+
+    .productos-destacados-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .producto-destacado img {
+        height: 190px;
+    }
+}
+
+
+/* ========================================
+   DISEÑO RESPONSIVE
+   CELULARES
+======================================== */
+
+@media (max-width: 600px) {
+
+    /* Barra de navegación */
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .navbar-logo img {
+        width: 90px;
+    }
+
+    .navbar-logo span {
+        font-size: 22px;
+    }
+
+    .navbar-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 18px;
+    }
+
+    .navbar-menu a {
+        font-size: 14px;
+    }
+
+    .navbar-icons {
+        justify-content: center;
+        gap: 25px;
+    }
+
+    /* Sección principal */
+
+    .inicio-hero {
+        flex-direction: column;
+        padding: 30px 20px;
+        gap: 25px;
+    }
+
+    .inicio-hero-texto {
+        width: 100%;
+    }
+
+    .inicio-hero-texto h1 {
+        font-size: 28px;
+    }
+
+    .inicio-hero-texto p {
+        font-size: 15px;
+    }
+
+    .inicio-hero-botones {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .btn-comprar,
+    .btn-productos {
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+
+    .inicio-hero-imagen {
+        width: 100%;
+    }
+
+    .inicio-hero-imagen img {
+        height: 280px;
+    }
+
+    .disponibilidad {
+        bottom: 10px;
+        right: 10px;
+        padding: 10px 13px;
+    }
+
+    /* Productos destacados */
+
+    .productos-destacados {
+        padding: 30px 20px;
+    }
+
+    .productos-destacados h2 {
+        font-size: 26px;
+    }
+
+    .productos-destacados-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .producto-destacado {
+        padding: 9px;
+    }
+
+    .producto-destacado img {
+        height: 150px;
+    }
+}
+
+
+/* ========================================
+   CELULARES PEQUEÑOS
+======================================== */
+
+@media (max-width: 380px) {
+
+    .navbar-menu {
+        gap: 10px;
+    }
+
+    .navbar-menu a {
+        font-size: 13px;
+    }
+
+    .inicio-hero-texto h1 {
+        font-size: 25px;
+    }
+
+    .inicio-hero-botones {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-comprar,
+    .btn-productos {
+        width: 100%;
+        max-width: 230px;
+        text-align: center;
+    }
+
+    .productos-destacados-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .producto-destacado img {
+        height: 210px;
+    }
+}
