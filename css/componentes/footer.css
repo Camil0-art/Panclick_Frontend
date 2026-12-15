@@ -1,0 +1,321 @@
+/* PIE DE PÁGINA DE PANCLICK */
+
+/* Contenedor principal del footer */
+.panclick-footer {
+    --footer-fondo: #6C4B34;
+    --footer-texto: #FFF8ED;
+    --footer-texto-secundario: #E9D9CA;
+    --footer-linea: rgba(255, 248, 237, 0.25);
+
+    width: 100%;
+    margin-top: 60px;
+    padding: 32px 24px 20px;
+
+    background-color: var(--footer-fondo);
+    color: var(--footer-texto);
+
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+
+/* CONTENEDOR INTERNO */
+
+/* Limita el ancho en pantallas grandes */
+.panclick-footer .footer-contenedor {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+/* DISTRIBUCIÓN SUPERIOR */
+
+/* Organiza las cuatro secciones del footer */
+.panclick-footer .footer-superior {
+    display: grid;
+
+    grid-template-columns:
+        1.1fr
+        1fr
+        1fr
+        1.5fr;
+
+    align-items: start;
+    gap: 30px;
+
+    padding-bottom: 25px;
+}
+
+
+/* MARCA */
+
+.panclick-footer .footer-logo {
+    display: inline-block;
+
+    color: var(--footer-texto);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-style: italic;
+    font-weight: 700;
+
+    line-height: 1.2;
+    text-decoration: none;
+
+    margin-bottom: 6px;
+}
+
+.panclick-footer .footer-marca p {
+    color: var(--footer-texto-secundario);
+    font-size: 13px;
+}
+
+.panclick-footer .footer-ubicacion {
+    margin-top: 5px;
+}
+
+
+/* TÍTULOS DE LAS SECCIONES */
+
+.panclick-footer h2 {
+    margin: 0 0 12px;
+
+    color: var(--footer-texto);
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* ENLACES DE CONTACTO E INFORMACIÓN */
+
+.panclick-footer .footer-contacto,
+.panclick-footer .footer-informacion nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.panclick-footer .footer-contacto a,
+.panclick-footer .footer-informacion a {
+    display: inline-block;
+
+    margin-bottom: 5px;
+
+    color: var(--footer-texto-secundario);
+
+    font-size: 13px;
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    transition: color 0.2s ease;
+}
+
+
+/* REDES SOCIALES */
+
+.panclick-footer .footer-redes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Contenedor individual de cada red */
+.panclick-footer .footer-red {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--footer-texto);
+
+    font-size: 12px;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+/* Fondo circular de los iconos */
+.panclick-footer .footer-red-icono {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    background-color: #925126;
+    color: #FFF8ED;
+
+    border-radius: 50%;
+
+    transition: background-color 0.2s ease;
+}
+
+/* Tamaño de los iconos SVG */
+.panclick-footer .footer-red-icono svg {
+    display: block;
+
+    width: 20px;
+    height: 20px;
+}
+
+/* Redes todavía no configuradas */
+.panclick-footer .footer-red-pendiente {
+    cursor: default;
+    opacity: 0.8;
+}
+
+
+/* INTERACCIÓN CON LOS ENLACES */
+
+.panclick-footer a:hover {
+    color: #FFDDA8;
+}
+
+.panclick-footer a.footer-red:hover .footer-red-icono {
+    background-color: var(--color-accion, #B9652A);
+}
+
+/* Indicador visible para navegación con teclado */
+.panclick-footer a:focus-visible {
+    outline: 2px solid #FFDDA8;
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+
+/* SECCIÓN INFERIOR */
+
+.panclick-footer .footer-inferior {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    padding-top: 16px;
+
+    border-top: 1px solid var(--footer-linea);
+}
+
+/* Información de derechos de autor */
+.panclick-footer .footer-derechos p {
+    color: var(--footer-texto-secundario);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.panclick-footer .footer-derechos .footer-copyright {
+    color: var(--footer-texto);
+    font-weight: 600;
+}
+
+/* Referencias legales */
+.panclick-footer .footer-legal {
+    color: var(--footer-texto-secundario);
+
+    font-size: 11px;
+    text-align: right;
+}
+
+
+/* DISEÑO RESPONSIVE PARA TABLETAS */
+
+@media (max-width: 1024px) {
+
+    .panclick-footer .footer-superior {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+    }
+
+}
+
+
+/* DISEÑO RESPONSIVE PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .panclick-footer {
+        margin-top: 35px;
+        padding: 30px 20px 20px;
+    }
+
+    .panclick-footer .footer-superior {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+
+        text-align: center;
+    }
+
+    .panclick-footer .footer-contacto,
+    .panclick-footer .footer-informacion nav {
+        align-items: center;
+    }
+
+    .panclick-footer .footer-redes {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .panclick-footer .footer-inferior {
+        flex-direction: column;
+
+        gap: 12px;
+
+        text-align: center;
+    }
+
+    .panclick-footer .footer-legal {
+        text-align: center;
+    }
+
+}
+
+
+/* PANTALLAS PEQUEÑAS DESDE 320 PÍXELES */
+
+@media (max-width: 360px) {
+
+    .panclick-footer {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .panclick-footer .footer-redes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .panclick-footer .footer-red {
+        justify-content: center;
+        font-size: 11px;
+    }
+
+}
+
+
+/* ACCESIBILIDAD */
+
+/* Reduce las animaciones si el usuario lo solicita */
+@media (prefers-reduced-motion: reduce) {
+
+    .panclick-footer a,
+    .panclick-footer .footer-red-icono {
+        transition: none;
+    }
+
+}

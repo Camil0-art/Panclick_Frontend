@@ -1,0 +1,368 @@
+/* ENCABEZADO GENERAL DE PANCLICK */
+
+.panclick-header {
+    width: 100%;
+    background-color: var(--color-secundario, #F4E8D5);
+    border-radius: 0 0 20px 20px;
+}
+
+
+/* CONTENEDOR DE NAVEGACIÓN */
+
+.panclick-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 18px 40px;
+
+    gap: 24px;
+}
+
+
+/* LOGO Y NOMBRE DE LA MARCA */
+
+.panclick-navbar-logo {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+
+    color: var(--color-principal, #7A431F);
+    text-decoration: none;
+}
+
+.panclick-navbar-logo img {
+    display: block;
+
+    width: 110px;
+    height: auto;
+}
+
+.panclick-navbar-logo span {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+
+/* MENÚ PRINCIPAL */
+
+.panclick-navbar-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 30px;
+}
+
+.panclick-navbar-menu a {
+    position: relative;
+
+    padding: 10px 0;
+
+    color: var(--color-texto, #3B2418);
+
+    font-size: 16px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+
+/* ENLACE DE LA PÁGINA ACTUAL */
+
+.panclick-navbar-menu a.active {
+    color: var(--color-principal, #7A431F);
+    font-weight: 700;
+}
+
+/* Indicador inferior de la página activa */
+.panclick-navbar-menu a.active::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 2px;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background-color: var(--color-accion, #B9652A);
+
+    border-radius: 2px;
+}
+
+.panclick-navbar-menu a:hover {
+    color: var(--color-accion, #B9652A);
+}
+
+
+/* ICONOS DE NAVEGACIÓN */
+
+.panclick-navbar-icons {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+}
+
+.panclick-icono-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 8px;
+
+    background-color: transparent;
+    color: var(--color-principal, #7A431F);
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.panclick-icono-nav svg {
+    display: block;
+
+    width: 24px;
+    height: 24px;
+}
+
+.panclick-icono-nav:not(:disabled):hover {
+    background-color: var(--color-fondo, #FFF8ED);
+    color: var(--color-accion, #B9652A);
+}
+
+
+/* FUNCIONES PENDIENTES DE INTEGRACIÓN */
+
+.panclick-icono-nav:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* BOTÓN DEL MENÚ MÓVIL */
+
+/* Se oculta en computadores */
+.panclick-menu-toggle {
+    display: none;
+}
+
+
+/* ACCESIBILIDAD */
+
+.panclick-header a:focus-visible,
+.panclick-header button:focus-visible {
+    outline: 2px solid var(--color-principal, #7A431F);
+    outline-offset: 4px;
+
+    border-radius: 4px;
+}
+
+
+/* PANTALLAS MEDIANAS */
+
+@media (max-width: 1150px) {
+
+    .panclick-navbar {
+        padding: 16px 24px;
+        gap: 18px;
+    }
+
+    .panclick-navbar-menu {
+        gap: 20px;
+    }
+
+    .panclick-navbar-logo img {
+        width: 90px;
+    }
+
+    .panclick-navbar-logo span {
+        font-size: 22px;
+    }
+
+    .panclick-navbar-icons {
+        gap: 4px;
+    }
+
+}
+
+
+/* DISEÑO RESPONSIVE PARA TABLETAS Y CELULARES */
+
+@media (max-width: 900px) {
+
+    .panclick-navbar {
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        gap: 12px;
+
+        padding: 14px 20px;
+    }
+
+    .panclick-navbar-logo {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .panclick-navbar-icons {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    /* Muestra el botón del menú móvil */
+    .panclick-menu-toggle {
+        display: inline-flex;
+    }
+
+    /* Oculta inicialmente los enlaces */
+    .panclick-navbar-menu {
+        display: none;
+
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 4px;
+
+        padding-top: 12px;
+
+        border-top: 1px solid rgba(122, 67, 31, 0.2);
+    }
+
+    /* Muestra los enlaces al abrir el menú */
+    .panclick-navbar-menu.menu-abierto {
+        display: flex;
+    }
+
+    .panclick-navbar-menu a {
+        padding: 12px 16px;
+
+        border-radius: 8px;
+    }
+
+    .panclick-navbar-menu a.active {
+        background-color: var(--color-fondo, #FFF8ED);
+    }
+
+    .panclick-navbar-menu a.active::after {
+        display: none;
+    }
+
+}
+
+
+/* CELULARES PEQUEÑOS */
+
+@media (max-width: 480px) {
+
+    .panclick-navbar {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .panclick-navbar-logo {
+        gap: 5px;
+    }
+
+    .panclick-navbar-logo img {
+        width: 65px;
+    }
+
+    .panclick-navbar-logo span {
+        font-size: 18px;
+    }
+
+    .panclick-navbar-icons {
+        gap: 0;
+    }
+
+    .panclick-icono-nav {
+        width: 40px;
+        height: 44px;
+        padding: 8px;
+    }
+
+    .panclick-icono-nav svg {
+        width: 22px;
+        height: 22px;
+    }
+
+}
+
+
+/* COMPATIBILIDAD DESDE 320 PÍXELES */
+
+@media (max-width: 360px) {
+
+    .panclick-navbar-logo span {
+        display: none;
+    }
+
+    .panclick-navbar-logo img {
+        width: 75px;
+    }
+
+}
+
+
+/* REDUCCIÓN DE MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .panclick-header a,
+    .panclick-header button {
+        transition: none;
+    }
+
+}
+
+/* CONTENEDOR GENERAL DEL ENCABEZADO */
+
+/* Evita que el encabezado quede limitado por
+   los estilos particulares de cada página. */
+#app-header {
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    align-self: stretch;
+}
+
+#app-header .panclick-header {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+#app-header .panclick-navbar {
+    width: 100%;
+    box-sizing: border-box;
+}
