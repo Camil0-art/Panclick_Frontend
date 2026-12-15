@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Descubre los productos y promociones de Panclick.">
+
+    <title>Productos | Panclick</title>
+    <link rel="icon" href="../img/logo/Logo_Panclick.png" type="image/png">
+
+    <!-- Estilos generales de Panclick -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Iconos de Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Encabezado reutilizable -->
+    <div id="app-header"></div>
+
+    <!-- Contenido principal del catálogo -->
+    <main class="catalogo-main">
+
+        <!-- Presentación del catálogo -->
+        <section class="catalogo-presentacion">
+
+            <span class="catalogo-etiqueta">
+                SABORES ARTESANALES
+            </span>
+
+            <h1>Nuestros productos</h1>
+
+            <p>
+                Descubre el sabor de nuestra tradición.
+                Encuentra tus productos favoritos y disfruta
+                nuestras promociones.
+            </p>
+
+        </section>
+
+        <!-- Herramientas de búsqueda -->
+        <section class="catalogo-herramientas"
+            aria-label="Búsqueda de productos">
+
+            <!-- Buscador por nombre -->
+            <form
+                id="catalogo-formulario-busqueda"
+                class="catalogo-buscador"
+                role="search">
+
+                <label
+                    for="catalogo-busqueda"
+                    class="catalogo-solo-lectores">
+
+                    Buscar productos
+
+                </label>
+
+                <i class="fa-solid fa-magnifying-glass"
+                    aria-hidden="true"></i>
+
+                <input
+                    type="search"
+                    id="catalogo-busqueda"
+                    name="busqueda"
+                    placeholder="¿Qué se te antoja hoy?"
+                    maxlength="100"
+                    autocomplete="off">
+
+                <button type="submit">
+                    Buscar
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Vista principal de categorías -->
+        <section
+            id="catalogo-vista-categorias"
+            class="catalogo-categorias"
+            aria-labelledby="catalogo-titulo-categorias">
+
+            <div class="catalogo-seccion-titulo">
+
+                <h2 id="catalogo-titulo-categorias">
+                    Explora nuestras categorías
+                </h2>
+
+                <p>
+                    Selecciona una categoría para conocer
+                    todos sus productos.
+                </p>
+
+            </div>
+
+            <!-- Las categorías se generarán desde JavaScript -->
+            <div
+                id="catalogo-categorias-grid"
+                class="catalogo-categorias-grid">
+            </div>
+
+        </section>
+
+        <!-- Vista de productos por categoría -->
+        <section
+            id="catalogo-vista-productos"
+            class="catalogo-productos"
+            aria-labelledby="catalogo-titulo-productos"
+            hidden>
+
+            <!-- Regreso a las categorías -->
+            <button
+                type="button"
+                id="catalogo-volver"
+                class="catalogo-volver">
+
+                <i class="fa-solid fa-arrow-left"
+                    aria-hidden="true"></i>
+
+                Volver a las categorías
+
+            </button>
+
+            <!-- Encabezado de la categoría seleccionada -->
+            <div class="catalogo-productos-encabezado">
+
+                <div>
+
+                    <span class="catalogo-etiqueta">
+                        ENCUENTRA TUS FAVORITOS
+                    </span>
+
+                    <h2 id="catalogo-titulo-productos">
+                        Productos
+                    </h2>
+
+                    <!-- Cantidad de resultados encontrados -->
+                    <p
+                        id="catalogo-contador"
+                        aria-live="polite">
+                    </p>
+
+                </div>
+
+                <!-- Ordenamiento de productos -->
+                <div class="catalogo-ordenamiento">
+
+                    <label for="catalogo-orden">
+                        Ordenar por:
+                    </label>
+
+                    <select id="catalogo-orden">
+
+                        <option value="predeterminado">
+                            Predeterminado
+                        </option>
+
+                        <option value="nombre">
+                            Nombre: A - Z
+                        </option>
+
+                        <option value="precio-asc">
+                            Menor precio
+                        </option>
+
+                        <option value="precio-desc">
+                            Mayor precio
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- Filtros por categoría -->
+            <nav
+                id="catalogo-filtros"
+                class="catalogo-filtros"
+                aria-label="Filtrar productos por categoría">
+
+                <!-- Los filtros se generarán desde JavaScript -->
+
+            </nav>
+
+            <!-- Contenedor de las tarjetas de productos -->
+            <div id="catalogo-productos-grid"></div>
+
+        </section>
+
+        <!-- Indicador de carga -->
+        <section
+            id="catalogo-cargando"
+            class="catalogo-estado"
+            role="status"
+            hidden>
+
+            <i class="fa-solid fa-spinner fa-spin"
+                aria-hidden="true"></i>
+
+            <p>Cargando nuestros productos...</p>
+
+        </section>
+
+        <!-- Mensaje cuando no existen resultados -->
+        <section
+            id="catalogo-sin-resultados"
+            class="catalogo-estado"
+            role="status"
+            hidden>
+
+            <i class="fa-solid fa-magnifying-glass"
+                aria-hidden="true"></i>
+
+            <h2>No encontramos productos</h2>
+
+            <p>
+                Intenta buscar con otro nombre
+                o selecciona una categoría diferente.
+            </p>
+
+            <button
+                type="button"
+                id="catalogo-limpiar-busqueda"
+                class="catalogo-boton">
+
+                Ver todos los productos
+
+            </button>
+
+        </section>
+
+        <!-- Mensaje de error al consultar el catálogo -->
+        <section
+            id="catalogo-error"
+            class="catalogo-estado catalogo-estado-error"
+            role="alert"
+            hidden>
+
+            <i class="fa-solid fa-circle-exclamation"
+                aria-hidden="true"></i>
+
+            <h2>No pudimos cargar el catálogo</h2>
+
+            <p>
+                Intenta nuevamente en unos momentos.
+            </p>
+
+            <button
+                type="button"
+                id="catalogo-reintentar"
+                class="catalogo-boton">
+
+                Reintentar
+
+            </button>
+
+        </section>
+
+        <!-- Información general sobre las promociones -->
+        <aside
+            class="catalogo-informacion-promociones"
+            aria-label="Información de promociones">
+
+            <div class="catalogo-promociones-icono">
+
+                <i class="fa-solid fa-tags"
+                    aria-hidden="true"></i>
+
+            </div>
+
+            <div>
+
+                <h2>¡Disfruta más, pagando menos!</h2>
+
+                <p>
+                    Combina los productos que pertenecen
+                    a una misma promoción y aprovecha
+                    nuestros precios especiales por cantidad.
+                </p>
+
+                <small>
+                    Las promociones están sujetas a vigencia
+                    y disponibilidad de los productos.
+                </small>
+
+            </div>
+
+        </aside>
+
+        <!-- Notificaciones de las acciones del usuario -->
+        <div
+            id="catalogo-notificacion"
+            class="catalogo-notificacion"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"></div>
+
+        <!-- Aviso cuando JavaScript está deshabilitado -->
+        <noscript>
+
+            <p class="catalogo-estado">
+                Para consultar nuestros productos necesitas
+                habilitar JavaScript en tu navegador.
+            </p>
+
+        </noscript>
+
+    </main>
+
+    <!-- Footer reutilizable -->
+    <div id="app-footer"></div>
+
+    <!-- Inicialización de los componentes generales -->
+    <script type="module" src="../js/app.js"></script>
+
+</body>
+
+</html>

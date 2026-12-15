@@ -1,0 +1,745 @@
+/* Contenedor principal de la tarjeta de producto */
+.producto-card {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    background-color: #FFFFFF;
+    color: var(--color-texto);
+
+    border: 1px solid #E5D4C2;
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px rgba(59, 36, 24, 0.08);
+
+    transition:
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Resalta la tarjeta cuando el usuario interactúa con ella */
+.producto-card:hover {
+    border-color: var(--color-destacado);
+
+    box-shadow: 0 8px 22px rgba(59, 36, 24, 0.13);
+}
+
+/* Respeta los elementos ocultos mediante JavaScript */
+.producto-card [hidden] {
+    display: none !important;
+}
+
+
+/* Contenedor de la fotografía del producto */
+.producto-card-imagen {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    background-color: var(--color-secundario);
+
+    overflow: hidden;
+}
+
+/* Fotografía principal */
+.producto-card-imagen img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.35s ease;
+}
+
+/* Efecto de acercamiento sobre la fotografía */
+.producto-card:hover .producto-card-imagen img {
+    transform: scale(1.04);
+}
+
+/* Imagen alternativa cuando no existe una fotografía */
+.producto-card-imagen-alternativa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 20px;
+
+    background-color: var(--color-secundario);
+    color: var(--color-principal);
+
+    text-align: center;
+}
+
+.producto-card-imagen-alternativa i {
+    font-size: 48px;
+}
+
+.producto-card-imagen-alternativa span {
+    font-size: 13px;
+}
+
+
+/* Indicador de disponibilidad del producto */
+.producto-card-disponibilidad {
+    position: absolute;
+
+    top: 14px;
+    right: 14px;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Producto con unidades disponibles */
+.producto-card-disponibilidad.disponible {
+    background-color: #E6F3E9;
+    color: #28613D;
+}
+
+/* Producto sin unidades disponibles */
+.producto-card-disponibilidad.agotado {
+    background-color: #FBE9E7;
+    color: #A13C32;
+}
+
+/* Reduce la intensidad de la fotografía de un producto agotado */
+.producto-card-agotado .producto-card-imagen img {
+    filter: grayscale(65%);
+}
+
+
+/* Contenedor de la información del producto */
+.producto-card-contenido {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    gap: 14px;
+
+    min-width: 0;
+
+    padding: 22px;
+}
+
+/* Nombre del producto */
+.producto-card-nombre {
+    color: var(--color-principal);
+
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+/* Descripción del producto */
+.producto-card-descripcion {
+    min-height: 44px;
+
+    color: var(--color-texto);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* Precio individual de referencia */
+.producto-card-precio-base {
+    color: #725B4A;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* Información de la promoción vigente */
+.producto-card-promocion {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px 15px;
+
+    background-color: var(--color-secundario);
+    color: var(--color-principal);
+
+    border: 1px solid #E5D4C2;
+    border-radius: 9px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+/* Icono representativo de la promoción */
+.producto-card-promocion i {
+    flex-shrink: 0;
+
+    color: var(--color-principal);
+
+    font-size: 18px;
+}
+
+/* Información para productos que no tienen promoción */
+.producto-card-precio-individual {
+    padding: 13px 15px;
+
+    background-color: var(--color-fondo);
+    color: var(--color-principal);
+
+    border: 1px solid #E5D4C2;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Contenedor de las opciones rápidas de cantidades */
+.producto-card-opciones {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+/* Título de las opciones de cantidad */
+.producto-card-opciones-titulo {
+    color: var(--color-texto);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Distribución de los botones rápidos */
+.producto-card-cantidades-rapidas {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 8px;
+}
+
+/* Botón individual de cantidad rápida */
+.producto-card-cantidad-rapida {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    min-width: 0;
+    min-height: 65px;
+
+    padding: 10px 4px;
+
+    background-color: #FFFFFF;
+    color: var(--color-principal);
+
+    border: 1px solid #DCC7B1;
+    border-radius: 9px;
+
+    font-family: inherit;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* Cantidad de unidades del botón */
+.producto-card-cantidad-rapida span {
+    font-size: 12px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+/* Precio correspondiente a la cantidad rápida */
+.producto-card-cantidad-rapida strong {
+    font-size: 13px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+/* Efecto visual de los botones disponibles */
+.producto-card-cantidad-rapida:not(:disabled):hover {
+    background-color: var(--color-secundario);
+
+    border-color: var(--color-principal);
+}
+
+/* Cantidad seleccionada por el usuario */
+.producto-card-cantidad-rapida.activo,
+.producto-card-cantidad-rapida[aria-pressed="true"] {
+    background-color: var(--color-principal);
+    color: #FFFFFF;
+
+    border-color: var(--color-principal);
+}
+
+/* Conserva el contraste del botón seleccionado */
+.producto-card-cantidad-rapida.activo:not(:disabled):hover,
+.producto-card-cantidad-rapida[aria-pressed="true"]:not(:disabled):hover {
+    background-color: var(--color-texto);
+    color: #FFFFFF;
+}
+
+
+/* Selector personalizado de cantidades */
+.producto-card-selector {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+/* Texto descriptivo del selector */
+.producto-card-selector > span {
+    color: var(--color-texto);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Contenedor de los botones y el campo numérico */
+.producto-card-controles {
+    display: grid;
+
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+
+    align-items: center;
+
+    width: 100%;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #DCC7B1;
+    border-radius: 9px;
+}
+
+/* Botones para aumentar y disminuir la cantidad */
+.producto-card-restar,
+.producto-card-sumar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    background-color: var(--color-secundario);
+    color: var(--color-principal);
+
+    border: none;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* Redondea el extremo izquierdo del selector */
+.producto-card-restar {
+    border-radius: 8px 0 0 8px;
+}
+
+/* Redondea el extremo derecho del selector */
+.producto-card-sumar {
+    border-radius: 0 8px 8px 0;
+}
+
+/* Efecto visual al interactuar con los controles */
+.producto-card-restar:not(:disabled):hover,
+.producto-card-sumar:not(:disabled):hover {
+    background-color: var(--color-principal);
+    color: #FFFFFF;
+}
+
+/* Campo numérico de la cantidad seleccionada */
+.producto-card-cantidad {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+
+    padding: 5px;
+
+    background-color: transparent;
+    color: var(--color-texto);
+
+    border: none;
+
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+/* Oculta los controles numéricos nativos de Chrome y Edge */
+.producto-card-cantidad::-webkit-inner-spin-button,
+.producto-card-cantidad::-webkit-outer-spin-button {
+    margin: 0;
+
+    -webkit-appearance: none;
+}
+
+
+/* Resumen económico de la cantidad seleccionada */
+.producto-card-resumen {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-top: auto;
+    padding-top: 15px;
+
+    border-top: 1px solid #E5D4C2;
+}
+
+/* Distribución del total estimado */
+.producto-card-total {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 8px;
+}
+
+/* Etiqueta del precio total */
+.producto-card-total > span {
+    color: var(--color-texto);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Valor monetario de la selección */
+.producto-card-total-valor {
+    color: var(--color-principal);
+
+    font-size: 25px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+/* Indicador del ahorro generado por la promoción */
+.producto-card-ahorro {
+    align-self: flex-end;
+
+    padding: 6px 10px;
+
+    background-color: #E6F3E9;
+    color: #28613D;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+/* Aviso sobre el cálculo definitivo de las promociones */
+.producto-card-aviso {
+    color: #725B4A;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* Mensajes relacionados con las operaciones del producto */
+.producto-card-mensaje {
+    padding: 10px 12px;
+
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* Mensaje de operación incorrecta */
+.producto-card-mensaje.error {
+    background-color: #FBE9E7;
+    color: #A13C32;
+}
+
+/* Mensaje de operación exitosa */
+.producto-card-mensaje.exito {
+    background-color: #E6F3E9;
+    color: #28613D;
+}
+
+
+/* Botón principal para agregar el producto al carrito */
+.producto-card-agregar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 13px 15px;
+
+    background-color: var(--color-principal);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Icono del carrito de compras */
+.producto-card-agregar i {
+    flex-shrink: 0;
+
+    font-size: 17px;
+}
+
+/* Efecto visual del botón de agregar */
+.producto-card-agregar:not(:disabled):hover {
+    background-color: var(--color-texto);
+
+    box-shadow: 0 4px 12px rgba(59, 36, 24, 0.15);
+}
+
+/* Botón deshabilitado cuando no se puede agregar el producto */
+.producto-card-agregar:disabled {
+    background-color: #D9CEC2;
+    color: #59483B;
+
+    opacity: 1;
+
+    cursor: not-allowed;
+}
+
+/* Apariencia específica de un producto agotado */
+.producto-card-agotado .producto-card-agregar {
+    background-color: #E5DCD3;
+    color: #725B4A;
+}
+
+
+/* Accesibilidad mediante navegación con teclado */
+.producto-card button:focus-visible,
+.producto-card input:focus-visible {
+    position: relative;
+
+    z-index: 1;
+
+    outline: 2px solid var(--color-principal);
+    outline-offset: 3px;
+}
+
+/* Apariencia de los controles deshabilitados */
+.producto-card button:disabled:not(.producto-card-agregar) {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+.producto-card input:disabled {
+    background-color: #F4F0EB;
+    color: #725B4A;
+
+    cursor: not-allowed;
+}
+
+
+/* Adaptación para computadores medianos */
+@media (max-width: 1200px) {
+
+    .producto-card-contenido {
+        padding: 18px;
+    }
+
+    .producto-card-nombre {
+        font-size: 21px;
+    }
+
+    .producto-card-cantidades-rapidas {
+        gap: 6px;
+    }
+
+    .producto-card-total-valor {
+        font-size: 23px;
+    }
+
+}
+
+
+/* Adaptación para tabletas */
+@media (max-width: 900px) {
+
+    .producto-card-contenido {
+        gap: 13px;
+    }
+
+    .producto-card-imagen {
+        aspect-ratio: 4 / 3;
+    }
+
+    .producto-card-cantidad-rapida {
+        min-height: 62px;
+    }
+
+}
+
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+
+    .producto-card {
+        border-radius: 14px;
+    }
+
+    .producto-card-contenido {
+        gap: 14px;
+
+        padding: 20px;
+    }
+
+    .producto-card-imagen {
+        aspect-ratio: 16 / 10;
+    }
+
+    .producto-card-nombre {
+        font-size: 23px;
+    }
+
+    .producto-card-descripcion {
+        min-height: 0;
+    }
+
+    .producto-card-cantidades-rapidas {
+        gap: 8px;
+    }
+
+    .producto-card-cantidad-rapida {
+        min-height: 65px;
+    }
+
+    .producto-card-cantidad-rapida strong {
+        font-size: 14px;
+    }
+
+    .producto-card-total-valor {
+        font-size: 25px;
+    }
+
+    .producto-card-agregar {
+        min-height: 50px;
+    }
+
+}
+
+
+/* Adaptación para pantallas pequeñas desde 320 píxeles */
+@media (max-width: 360px) {
+
+    .producto-card-contenido {
+        padding: 15px;
+    }
+
+    .producto-card-nombre {
+        font-size: 21px;
+    }
+
+    .producto-card-cantidades-rapidas {
+        gap: 5px;
+    }
+
+    .producto-card-cantidad-rapida span {
+        font-size: 11px;
+    }
+
+    .producto-card-cantidad-rapida strong {
+        font-size: 12px;
+    }
+
+    .producto-card-total-valor {
+        font-size: 22px;
+    }
+
+    .producto-card-promocion {
+        padding: 12px;
+
+        font-size: 14px;
+    }
+
+}
+
+
+/* Respeta las preferencias de reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+
+    .producto-card,
+    .producto-card * {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .producto-card:hover .producto-card-imagen img {
+        transform: none;
+    }
+
+}
