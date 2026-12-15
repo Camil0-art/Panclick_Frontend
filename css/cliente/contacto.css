@@ -1,0 +1,590 @@
+
+/* ========================================
+   ESTILOS GENERALES DE CONTACTO
+======================================== */
+
+.contacto-main {
+    width: 100%;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    padding-bottom: 40px;
+}
+
+
+/* ========================================
+   1. BANNER PRINCIPAL
+======================================== */
+
+.contacto-encabezado {
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    padding: 35px 8%;
+    overflow: hidden;
+    border-radius: 0 0 16px 16px;
+}
+
+/* Imagen del banner */
+
+.contacto-encabezado-imagen {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+/* Capa oscura de la imagen */
+
+.contacto-encabezado::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(59, 36, 24, 0.10),
+        rgba(59, 36, 24, 0.15)
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Rectángulo decorativo izquierdo */
+
+.contacto-rectangulo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 55%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Contenido del banner */
+
+.contacto-encabezado-contenido {
+    position: relative;
+    z-index: 3;
+    width: 470px;
+    max-width: 100%;
+    color: var(--color-principal);
+}
+
+.contacto-encabezado-contenido span {
+    display: block;
+    color: var(--color-destacado);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.contacto-encabezado-contenido h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    line-height: 1.1;
+    color: var(--color-principal);
+    margin-bottom: 14px;
+}
+
+.contacto-encabezado-contenido p {
+    max-width: 420px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-texto);
+}
+
+
+/* ========================================
+   2. CONTENIDO PRINCIPAL
+   DOS COLUMNAS
+======================================== */
+
+.contacto-contenido {
+    width: 90%;
+    max-width: 1200px;
+    margin: 32px auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+
+/* ========================================
+   3. COLUMNA IZQUIERDA
+   CANALES DE ATENCIÓN
+======================================== */
+
+.contacto-canales {
+    background-color: var(--color-secundario);
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid rgba(122, 67, 31, 0.10);
+}
+
+.contacto-canales > h2 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    line-height: 1.2;
+    color: var(--color-principal);
+    margin-bottom: 25px;
+}
+
+/* Cada canal de atención */
+
+.contacto-canal {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* Iconos */
+
+.contacto-icono {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-principal);
+    color: #FFFFFF;
+    border-radius: 50%;
+    font-size: 19px;
+}
+
+/* Información de los canales */
+
+.contacto-canal-texto {
+    min-width: 0;
+}
+
+.contacto-canal-texto h3 {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: var(--color-texto);
+    margin-bottom: 5px;
+}
+
+.contacto-canal-texto p {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--color-principal);
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+}
+
+.contacto-canal-texto span {
+    display: block;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #75685E;
+}
+
+
+/* ========================================
+   4. REDES SOCIALES
+======================================== */
+
+.contacto-redes {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(122, 67, 31, 0.20);
+}
+
+.contacto-redes h3 {
+    font-size: 13px;
+    color: var(--color-texto);
+    margin-bottom: 13px;
+}
+
+.contacto-redes-iconos {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.contacto-redes-iconos a {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-principal);
+    color: #FFFFFF;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.contacto-redes-iconos a:hover {
+    background-color: var(--color-accion);
+    transform: translateY(-3px);
+}
+
+
+/* ========================================
+   5. COLUMNA DERECHA
+   FORMULARIO DE PEDIDO
+======================================== */
+
+.contacto-pedido {
+    min-width: 0;
+    background-color: #FFFFFF;
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid rgba(122, 67, 31, 0.12);
+    box-shadow: 0 4px 15px rgba(59, 36, 24, 0.06);
+}
+
+/* Encabezado del formulario */
+
+.contacto-pedido-texto > span {
+    display: block;
+    color: var(--color-destacado);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+    margin-bottom: 7px;
+}
+
+.contacto-pedido-texto h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: var(--color-principal);
+    margin-bottom: 9px;
+}
+
+.contacto-pedido-texto p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #75685E;
+    margin-bottom: 22px;
+}
+
+
+/* ========================================
+   6. CAMPOS DEL FORMULARIO
+======================================== */
+
+.formulario-contacto {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.campo-contacto {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo-contacto label {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--color-texto);
+}
+
+.campo-contacto input,
+.campo-contacto textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid #E5D8C7;
+    border-radius: 9px;
+    background-color: #FFFDFC;
+    color: var(--color-texto);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.campo-contacto input {
+    height: 39px;
+}
+
+.campo-contacto textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.campo-contacto input:focus,
+.campo-contacto textarea:focus {
+    border-color: var(--color-destacado);
+    box-shadow: 0 0 0 3px rgba(201, 149, 60, 0.12);
+}
+
+.campo-contacto input::placeholder,
+.campo-contacto textarea::placeholder {
+    color: #A69A8E;
+}
+
+/* Campo que ocupa las dos columnas */
+
+.campo-contacto-completo {
+    grid-column: 1 / -1;
+}
+
+
+/* ========================================
+   7. INVITACIÓN AL CATÁLOGO
+======================================== */
+
+.contacto-agregar-productos {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px;
+    background-color: var(--color-secundario);
+    border: 1px solid rgba(122, 67, 31, 0.10);
+    border-radius: 12px;
+}
+
+.contacto-agregar-icono {
+    flex-shrink: 0;
+    color: var(--color-principal);
+    font-size: 23px;
+    padding-top: 3px;
+}
+
+.contacto-agregar-productos h3 {
+    font-size: 12px;
+    color: var(--color-texto);
+    margin-bottom: 5px;
+}
+
+.contacto-agregar-productos p {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #75685E;
+    margin-bottom: 7px;
+}
+
+.contacto-agregar-productos a {
+    display: inline-block;
+    color: var(--color-accion);
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.contacto-agregar-productos a:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   8. BOTÓN ENVIAR MENSAJE
+======================================== */
+
+.contacto-boton-enviar {
+    grid-column: 1 / -1;
+    width: 65%;
+    justify-self: center;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background-color: var(--color-principal);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contacto-boton-enviar:hover {
+    background-color: var(--color-accion);
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+   9. DISEÑO RESPONSIVE - TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+    /* Banner */
+    .contacto-encabezado {
+        min-height: 280px;
+        padding: 35px 6%;
+    }
+
+    .contacto-rectangulo {
+        width: 65%;
+    }
+
+    /* Contenido principal */
+    .contacto-contenido {
+        width: 90%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    /* Canales */
+    .contacto-canales {
+        padding: 25px;
+    }
+
+    /* Formulario */
+    .contacto-pedido {
+        padding: 25px;
+    }
+
+}
+
+
+/* ========================================
+   10. DISEÑO RESPONSIVE - CELULARES
+======================================== */
+
+@media (max-width: 600px) {
+
+    /* Banner principal */
+    .contacto-encabezado {
+        min-height: 300px;
+        padding: 35px 7%;
+        background-position: center;
+    }
+
+    .contacto-encabezado-imagen {
+        object-position: center;
+    }
+
+    .contacto-rectangulo {
+        width: 90%;
+        opacity: 0.96;
+    }
+
+    .contacto-encabezado-contenido {
+        max-width: 100%;
+    }
+
+    .contacto-encabezado-contenido span {
+        font-size: 12px;
+    }
+
+    .contacto-encabezado-contenido h1 {
+        font-size: 32px;
+    }
+
+    .contacto-encabezado-contenido p {
+        max-width: 320px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Contenido principal */
+    .contacto-contenido {
+        width: 90%;
+        margin: 25px auto;
+        gap: 20px;
+    }
+
+    /* Canales de atención */
+    .contacto-canales {
+        padding: 22px;
+    }
+
+    .contacto-canales > h2 {
+        font-size: 24px;
+        margin-bottom: 22px;
+    }
+
+    .contacto-canal {
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .contacto-icono {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        font-size: 17px;
+    }
+
+    .contacto-canal-texto h3 {
+        font-size: 15px;
+    }
+
+    .contacto-canal-texto p {
+        font-size: 12px;
+    }
+
+    .contacto-canal-texto span {
+        font-size: 11px;
+    }
+
+    /* Redes sociales */
+    .contacto-redes {
+        margin-top: 25px;
+        padding-top: 18px;
+    }
+
+    /* Formulario */
+    .contacto-pedido {
+        padding: 22px;
+    }
+
+    .contacto-pedido-texto h2 {
+        font-size: 23px;
+    }
+
+    .contacto-pedido-texto p {
+        font-size: 12px;
+        margin-bottom: 18px;
+    }
+
+    /* Campos en una sola columna */
+    .formulario-contacto {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .campo-contacto-completo {
+        grid-column: 1;
+    }
+
+    .campo-contacto label {
+        font-size: 12px;
+    }
+
+    .campo-contacto input,
+    .campo-contacto textarea {
+        font-size: 13px;
+    }
+
+    /* Invitación al catálogo */
+    .contacto-agregar-productos {
+        grid-column: 1;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .contacto-agregar-productos p {
+        font-size: 11px;
+    }
+
+    /* Botón */
+    .contacto-boton-enviar {
+        grid-column: 1;
+        width: 100%;
+        padding: 13px 20px;
+    }
+
+}
+
+
