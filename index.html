@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panclick</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Pantalla de inicio de sesión -->
+    <main class="login-container">
+
+        <!-- Formulario de inicio de sesión -->
+        <section class="login-card">
+
+            <!-- Encabezado -->
+            <header class="login-header">
+                <img
+                    src="img/logo/Logo_Panclick.png"
+                    alt="Logo de Panclick"
+                    class="login-logo"
+                />
+
+                <p>Panadería & Pastelería</p>
+
+                <h2>¡Qué bueno tenerte aquí!</h2>
+                <p>Ingresa a tu cuenta y disfruta de nuestros productos.</p>
+
+                <div class="login-separator-top">
+                    <img src="img/decoraciones/separador-superior.svg" alt="Separador decorativo superior">
+                </div>
+            </header>
+
+            <!-- Formulario -->
+            <form id="login-form" action="pages/inicio.html" method="get">
+
+                <!-- Campo de correo electrónico -->
+                <div class="form-group">
+                    <label for="correo">Correo electrónico</label>
+
+                    <div class="input-icon">
+                        <img
+                            src="img/iconos/icono-correo.svg"
+                            alt="Icono de correo"
+                            class="input-icon-image"
+                        />
+
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            placeholder="ejemplo@correo.com"
+                            required
+                        />
+                    </div>
+                </div>
+
+                <!-- Campo de contraseña -->
+                <div class="form-group">
+                    <label for="contrasena">Contraseña</label>
+
+                    <div class="input-icon">
+                        <img
+                            src="img/iconos/icono-contraseña.svg"
+                            alt="Icono de contraseña"
+                            class="input-icon-image"
+                        />
+
+                        <input
+                            type="password"
+                            id="contrasena"
+                            name="contrasena"
+                            placeholder="Ingresa tu contraseña"
+                            required
+                        />
+                    </div>
+                </div>
+
+                <!-- Campo de celular -->
+                <div class="form-group">
+                    <label for="telefono">Número de celular</label>
+
+                    <div class="input-icon">
+                        <img
+                            src="img/iconos/icono-celular.svg"
+                            alt="Icono de celular"
+                            class="input-icon-image"
+                        />
+
+                        <input
+                            type="tel"
+                            id="telefono"
+                            name="telefono"
+                            placeholder="Ejemplo: 300 123 4567"
+                            required
+                        />
+                    </div>
+                </div>
+
+                <!-- Recuperación de contraseña -->
+                <div class="forgot-password">
+                    <a href="#">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <!-- Botón de inicio de sesión -->
+                <button type="submit" class="login-button">
+                    Iniciar sesión
+                </button>
+
+                <div class="login-divider">
+                    <span>O</span>
+                </div>
+
+                <button type="button" class="google-button">
+                    Continuar con Google
+                </button>
+
+            </form>
+
+            <!-- Registro -->
+            <footer class="login-footer">
+                <p>
+                    ¿No tienes una cuenta?
+                    <a href="#">Regístrate</a>
+                </p>
+
+                <!-- Separador decorativo inferior -->
+                <div class="login-separator-bottom">
+                    <img src="img/decoraciones/trigo-izquierda.svg" alt=" Trigo inferior izquierda">
+                    <img src="img/decoraciones/linea-inferior.svg" alt="Línea inferior">
+                    <img src="img/decoraciones/trigo-derecha.svg" alt=" Trigo inferior derecha">
+                </div>
+            </footer>
+
+        </section>
+    </main>
+
+</body>
+</html>
