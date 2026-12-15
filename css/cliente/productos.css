@@ -1,0 +1,1066 @@
+/* ==========================================
+   CONTENEDOR PRINCIPAL DEL CATÁLOGO
+   ========================================== */
+
+.catalogo-main {
+    width: 100%;
+    max-width: 1440px;
+    min-height: 65vh;
+
+    margin: 0 auto;
+    padding: 45px 60px;
+}
+
+/* Respeta el atributo hidden al cambiar de vista */
+.catalogo-main [hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   PRESENTACIÓN DEL CATÁLOGO
+   ========================================== */
+
+.catalogo-presentacion {
+    max-width: 750px;
+
+    margin: 0 auto 35px;
+
+    text-align: center;
+}
+
+/* Etiqueta superior de las secciones */
+.catalogo-etiqueta {
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: var(--color-principal);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Título principal */
+.catalogo-presentacion h1 {
+    margin-bottom: 16px;
+
+    color: var(--color-principal);
+
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.2;
+}
+
+/* Descripción del catálogo */
+.catalogo-presentacion p {
+    color: var(--color-texto);
+
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   HERRAMIENTAS DE BÚSQUEDA
+   ========================================== */
+
+.catalogo-herramientas {
+    width: 100%;
+    max-width: 750px;
+
+    margin: 0 auto 45px;
+}
+
+/* Contenedor del buscador */
+.catalogo-buscador {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 8px 8px 8px 20px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #DCC7B1;
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px rgba(59, 36, 24, 0.05);
+}
+
+/* Icono de búsqueda */
+.catalogo-buscador i {
+    flex-shrink: 0;
+
+    color: var(--color-principal);
+
+    font-size: 19px;
+}
+
+/* Campo para buscar productos */
+.catalogo-buscador input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 0;
+
+    background-color: transparent;
+    color: var(--color-texto);
+
+    border: none;
+
+    font-family: inherit;
+    font-size: 16px;
+}
+
+/* Resalta el buscador cuando recibe el foco */
+.catalogo-buscador:focus-within {
+    border-color: var(--color-principal);
+
+    box-shadow: 0 0 0 2px rgba(122, 67, 31, 0.15);
+}
+
+/* El contenedor proporciona el indicador de foco */
+.catalogo-buscador input:focus {
+    outline: none;
+}
+
+/* Botón para ejecutar la búsqueda */
+.catalogo-buscador button {
+    flex-shrink: 0;
+
+    padding: 13px 25px;
+
+    background-color: var(--color-principal);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+/* Efecto visual del botón de búsqueda */
+.catalogo-buscador button:not(:disabled):hover {
+    background-color: var(--color-texto);
+}
+
+
+/* ==========================================
+   SECCIÓN DE CATEGORÍAS
+   ========================================== */
+
+.catalogo-categorias {
+    margin-bottom: 45px;
+}
+
+/* Encabezado de las categorías */
+.catalogo-seccion-titulo {
+    margin-bottom: 28px;
+
+    text-align: center;
+}
+
+/* Título de la sección */
+.catalogo-seccion-titulo h2 {
+    margin-bottom: 10px;
+
+    color: var(--color-principal);
+
+    font-size: 28px;
+}
+
+/* Descripción de la sección */
+.catalogo-seccion-titulo p {
+    color: var(--color-texto);
+
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Distribución de las tarjetas de categorías */
+.catalogo-categorias-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 30px;
+
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+}
+
+
+/* ==========================================
+   TARJETAS DE CATEGORÍAS
+   ========================================== */
+
+/* Cada tarjeta funciona como botón de navegación */
+.catalogo-categoria-card {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+
+    background-color: #FFFFFF;
+    color: var(--color-texto);
+
+    border: 1px solid #E5D4C2;
+    border-radius: 18px;
+
+    font-family: inherit;
+    text-align: left;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 18px rgba(59, 36, 24, 0.08);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Efecto visual al pasar sobre una categoría */
+.catalogo-categoria-card:not(:disabled):hover {
+    transform: translateY(-5px);
+
+    border-color: var(--color-destacado);
+
+    box-shadow: 0 10px 24px rgba(59, 36, 24, 0.13);
+}
+
+/* Contenedor de la fotografía */
+.catalogo-categoria-imagen {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 16 / 10;
+
+    background-color: var(--color-secundario);
+
+    overflow: hidden;
+}
+
+/* Fotografía representativa de la categoría */
+.catalogo-categoria-imagen img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.35s ease;
+}
+
+/* Acercamiento de la fotografía */
+.catalogo-categoria-card:not(:disabled):hover
+.catalogo-categoria-imagen img {
+    transform: scale(1.04);
+}
+
+/* Contenedor de la información de la categoría */
+.catalogo-categoria-contenido {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 24px;
+}
+
+/* Nombre de la categoría */
+.catalogo-categoria-nombre {
+    display: block;
+
+    color: var(--color-principal);
+
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+/* Descripción de la categoría */
+.catalogo-categoria-descripcion {
+    display: block;
+
+    color: var(--color-texto);
+
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* Cantidad de productos de la categoría */
+.catalogo-categoria-cantidad {
+    display: block;
+
+    color: var(--color-principal);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+/* Invitación para explorar la categoría */
+.catalogo-categoria-accion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 14px;
+
+    color: var(--color-principal);
+
+    border-top: 1px solid #E5D4C2;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Evita que el icono pierda su tamaño */
+.catalogo-categoria-accion i {
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   VISTA DE PRODUCTOS
+   ========================================== */
+
+.catalogo-productos {
+    width: 100%;
+
+    margin-bottom: 45px;
+}
+
+/* Botón para regresar a las categorías */
+.catalogo-volver {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 28px;
+    padding: 10px 0;
+
+    background-color: transparent;
+    color: var(--color-principal);
+
+    border: none;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* Efecto visual del botón de regreso */
+.catalogo-volver:not(:disabled):hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   ENCABEZADO DE PRODUCTOS
+   ========================================== */
+
+.catalogo-productos-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 25px;
+
+    margin-bottom: 25px;
+}
+
+/* Permite adaptar los títulos de búsquedas largas */
+.catalogo-productos-encabezado > div {
+    min-width: 0;
+}
+
+/* Título de la categoría o búsqueda */
+.catalogo-productos-encabezado h2 {
+    margin-bottom: 8px;
+
+    color: var(--color-principal);
+
+    font-size: clamp(26px, 4vw, 36px);
+
+    overflow-wrap: anywhere;
+}
+
+/* Contador de resultados */
+#catalogo-contador {
+    color: #725B4A;
+
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   ORDENAMIENTO DE PRODUCTOS
+   ========================================== */
+
+.catalogo-ordenamiento {
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 10px;
+}
+
+/* Etiqueta del selector */
+.catalogo-ordenamiento label {
+    color: var(--color-texto);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Selector de ordenamiento */
+.catalogo-ordenamiento select {
+    min-width: 180px;
+
+    padding: 12px;
+
+    background-color: #FFFFFF;
+    color: var(--color-texto);
+
+    border: 1px solid #DCC7B1;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   FILTROS POR CATEGORÍA
+   ========================================== */
+
+.catalogo-filtros {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #E5D4C2;
+}
+
+/* Botón individual de filtrado */
+.catalogo-filtro {
+    max-width: 100%;
+
+    padding: 11px 22px;
+
+    background-color: #FFFFFF;
+    color: var(--color-principal);
+
+    border: 1px solid #DCC7B1;
+    border-radius: 25px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Efecto visual de los filtros disponibles */
+.catalogo-filtro:not(:disabled):hover {
+    background-color: var(--color-secundario);
+}
+
+/* Filtro seleccionado por el usuario */
+.catalogo-filtro.activo,
+.catalogo-filtro[aria-pressed="true"] {
+    background-color: var(--color-principal);
+    color: #FFFFFF;
+
+    border-color: var(--color-principal);
+}
+
+/* Conserva el contraste del filtro seleccionado */
+.catalogo-filtro.activo:not(:disabled):hover,
+.catalogo-filtro[aria-pressed="true"]:not(:disabled):hover {
+    background-color: var(--color-texto);
+    color: #FFFFFF;
+}
+
+
+/* ==========================================
+   DISTRIBUCIÓN DE TARJETAS DE PRODUCTOS
+   ========================================== */
+
+.catalogo-categoria-resultados + .catalogo-categoria-resultados {
+    margin-top: clamp(32px, 5vw, 60px);
+}
+
+.catalogo-categoria-titulo {
+    margin-bottom: 20px;
+    color: var(--color-principal);
+    font-size: clamp(24px, 3vw, 32px);
+}
+
+.catalogo-grupo + .catalogo-grupo {
+    margin-top: clamp(28px, 4vw, 48px);
+}
+
+.catalogo-grupo-titulo {
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-destacado);
+    color: var(--color-principal);
+    font-size: clamp(20px, 2.5vw, 26px);
+}
+
+/* Este contenedor únicamente controla la distribución.
+   Los estilos internos de las tarjetas se encuentran
+   en componentes/producto-card.css. */
+
+.catalogo-productos-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 25px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ==========================================
+   ESTADOS DEL CATÁLOGO
+   ========================================== */
+
+/* Contenedor de mensajes de carga, error
+   y ausencia de resultados */
+.catalogo-estado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    min-height: 230px;
+
+    margin: 25px 0;
+    padding: 40px 20px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E5D4C2;
+    border-radius: 15px;
+
+    text-align: center;
+}
+
+/* Icono representativo del estado */
+.catalogo-estado i {
+    color: var(--color-principal);
+
+    font-size: 38px;
+}
+
+/* Título del mensaje */
+.catalogo-estado h2 {
+    color: var(--color-principal);
+
+    font-size: 23px;
+}
+
+/* Descripción del mensaje */
+.catalogo-estado p {
+    max-width: 450px;
+
+    color: var(--color-texto);
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+/* Icono correspondiente al estado de error */
+.catalogo-estado-error i {
+    color: #A13C32;
+}
+
+/* Botones generales del catálogo */
+.catalogo-boton {
+    padding: 13px 24px;
+
+    background-color: var(--color-principal);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+/* Efecto visual de los botones generales */
+.catalogo-boton:not(:disabled):hover {
+    background-color: var(--color-texto);
+}
+
+
+/* ==========================================
+   INFORMACIÓN SOBRE PROMOCIONES
+   ========================================== */
+
+.catalogo-informacion-promociones {
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+
+    margin-top: 40px;
+    padding: 28px;
+
+    background-color: var(--color-secundario);
+
+    border: 1px solid #E5D4C2;
+    border-radius: 15px;
+}
+
+/* Icono representativo de las promociones */
+.catalogo-promociones-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 65px;
+    height: 65px;
+
+    background-color: var(--color-principal);
+    color: #FFFFFF;
+
+    border-radius: 50%;
+
+    font-size: 26px;
+}
+
+/* Título de la información promocional */
+.catalogo-informacion-promociones h2 {
+    margin-bottom: 8px;
+
+    color: var(--color-principal);
+
+    font-size: 22px;
+}
+
+/* Descripción de las promociones */
+.catalogo-informacion-promociones p {
+    margin-bottom: 8px;
+
+    color: var(--color-texto);
+
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Condiciones generales de las promociones */
+.catalogo-informacion-promociones small {
+    color: #725B4A;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   NOTIFICACIONES DEL CATÁLOGO
+   ========================================== */
+
+.catalogo-notificacion {
+    pointer-events: none;
+}
+
+/* La región en vivo permanece disponible sin decorar el contenedor vacío. */
+.catalogo-notificacion:not(:empty) {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    z-index: 1000;
+
+    width: max-content;
+    max-width: min(380px, calc(100% - 50px));
+
+    padding: 16px 20px;
+
+    background-color: var(--fondo-notificacion, var(--color-texto));
+    color: #FFFFFF;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+
+}
+
+/* Notificación de una operación exitosa */
+.catalogo-notificacion[data-tipo="exito"] {
+    --fondo-notificacion: #28613D;
+}
+
+/* Notificación de una operación incorrecta */
+.catalogo-notificacion[data-tipo="error"] {
+    --fondo-notificacion: #A13C32;
+}
+
+
+/* ==========================================
+   ACCESIBILIDAD
+   ========================================== */
+
+/* Oculta visualmente un texto sin impedir
+   que los lectores de pantalla lo interpreten */
+.catalogo-solo-lectores {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    border: 0;
+}
+
+/* Indicador de navegación mediante teclado.
+   Se aplica únicamente a los controles del catálogo.
+   Las tarjetas de productos tienen sus propios estilos. */
+.catalogo-buscador button:focus-visible,
+.catalogo-categoria-card:focus-visible,
+.catalogo-volver:focus-visible,
+.catalogo-ordenamiento select:focus-visible,
+.catalogo-filtro:focus-visible,
+.catalogo-boton:focus-visible {
+    outline: 2px solid var(--color-principal);
+    outline-offset: 4px;
+}
+
+/* Apariencia de los controles deshabilitados.
+   No modifica los botones de producto-card.css. */
+.catalogo-buscador button:disabled,
+.catalogo-categoria-card:disabled,
+.catalogo-volver:disabled,
+.catalogo-ordenamiento select:disabled,
+.catalogo-filtro:disabled,
+.catalogo-boton:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   RESPONSIVE PARA COMPUTADORES MEDIANOS
+   ========================================== */
+
+@media (max-width: 1200px) {
+
+    .catalogo-main {
+        padding: 40px;
+    }
+
+    .catalogo-productos-grid {
+        gap: 20px;
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE PARA TABLETAS
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .catalogo-main {
+        padding: 35px 25px;
+    }
+
+    .catalogo-categorias-grid {
+        gap: 20px;
+    }
+
+    .catalogo-categoria-contenido {
+        padding: 20px;
+    }
+
+    /* Distribución de productos en dos columnas */
+    .catalogo-productos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .catalogo-productos-encabezado {
+        align-items: flex-start;
+    }
+
+    .catalogo-ordenamiento {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE PARA CELULARES
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .catalogo-main {
+        padding: 28px 18px;
+    }
+
+    .catalogo-presentacion {
+        margin-bottom: 25px;
+    }
+
+    .catalogo-presentacion p {
+        font-size: 15px;
+    }
+
+    .catalogo-herramientas {
+        margin-bottom: 30px;
+    }
+
+    .catalogo-buscador {
+        gap: 8px;
+
+        padding: 6px 6px 6px 12px;
+    }
+
+    .catalogo-buscador input {
+        font-size: 16px;
+    }
+
+    .catalogo-buscador button {
+        padding: 12px 15px;
+
+        font-size: 14px;
+    }
+
+    .catalogo-buscador i {
+        font-size: 16px;
+    }
+
+    .catalogo-seccion-titulo h2 {
+        font-size: 23px;
+    }
+
+    /* Distribución de categorías en una columna */
+    .catalogo-categorias-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    /* Utiliza la clase generada desde productos.js */
+    .catalogo-categoria-nombre {
+        font-size: 24px;
+    }
+
+    .catalogo-productos-encabezado {
+        flex-direction: column;
+
+        gap: 18px;
+    }
+
+    .catalogo-productos-encabezado > div {
+        width: 100%;
+    }
+
+    .catalogo-ordenamiento {
+        width: 100%;
+    }
+
+    .catalogo-ordenamiento select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .catalogo-filtros {
+        gap: 8px;
+
+        margin-bottom: 22px;
+    }
+
+    .catalogo-filtro {
+        padding: 10px 16px;
+
+        font-size: 13px;
+    }
+
+    /* Una columna para que los selectores de
+       cantidades tengan suficiente espacio */
+    .catalogo-productos-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    .catalogo-informacion-promociones {
+        flex-direction: column;
+
+        gap: 15px;
+
+        padding: 22px 18px;
+
+        text-align: center;
+    }
+
+    .catalogo-informacion-promociones h2 {
+        font-size: 20px;
+    }
+
+    .catalogo-informacion-promociones p {
+        font-size: 14px;
+    }
+
+    .catalogo-notificacion:not(:empty) {
+        right: 15px;
+        bottom: 15px;
+        max-width: calc(100% - 30px);
+    }
+
+}
+
+
+/* ==========================================
+   PANTALLAS PEQUEÑAS DESDE 320 PÍXELES
+   ========================================== */
+
+@media (max-width: 360px) {
+
+    .catalogo-main {
+        padding: 24px 12px;
+    }
+
+    .catalogo-buscador {
+        gap: 6px;
+    }
+
+    .catalogo-buscador button {
+        padding: 11px 10px;
+
+        font-size: 13px;
+    }
+
+    .catalogo-buscador input {
+        padding: 10px 0;
+    }
+
+    .catalogo-categoria-contenido {
+        padding: 18px;
+    }
+
+    .catalogo-categoria-nombre {
+        font-size: 22px;
+    }
+
+    .catalogo-filtro {
+        padding: 10px 13px;
+
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================================
+   REDUCCIÓN DE MOVIMIENTO
+   ========================================== */
+
+/* Respeta las preferencias de accesibilidad
+   configuradas por el usuario */
+@media (prefers-reduced-motion: reduce) {
+
+    .catalogo-main *,
+    .catalogo-main *::before,
+    .catalogo-main *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .catalogo-categoria-card:hover,
+    .catalogo-categoria-card:hover
+    .catalogo-categoria-imagen img {
+        transform: none;
+    }
+
+}

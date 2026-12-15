@@ -1,0 +1,82 @@
+/* ==========================================
+   IMPORTACIÓN DE ESTILOS DEL CLIENTE
+   ========================================== */
+
+/* Pantalla de inicio de sesión */
+@import url("./cliente/login.css");
+
+/* Página principal */
+@import url("./cliente/inicio.css");
+
+/* Catálogo de productos */
+@import url("./cliente/productos.css");
+
+/* Página Nosotros */
+@import url("./cliente/nosotros.css");
+
+/* Página de contacto */
+@import url("./cliente/contacto.css");
+
+
+/* ==========================================
+   IMPORTACIÓN DE COMPONENTES REUTILIZABLES
+   ========================================== */
+
+/* Encabezado de la aplicación */
+@import url("./componentes/header.css");
+
+/* Pie de página de la aplicación */
+@import url("./componentes/footer.css");
+
+/* Tarjetas reutilizables de productos */
+@import url("./componentes/producto-card.css");
+
+
+/* ==========================================
+   CONFIGURACIÓN GENERAL DE PANCLICK
+   ========================================== */
+
+/* Restablecimiento de los estilos del navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   VARIABLES GLOBALES DE COLORES
+   ========================================== */
+
+:root {
+
+    /* Color principal de la identidad visual */
+    --color-principal: #7A431F;
+
+    /* Color de fondo de la aplicación */
+    --color-fondo: #FFF8ED;
+
+    /* Color secundario */
+    --color-secundario: #F4E8D5;
+
+    /* Color para elementos destacados */
+    --color-destacado: #C9953C;
+
+    /* Color para elementos de acción */
+    --color-accion: #B9652A;
+
+    /* Color principal de los textos */
+    --color-texto: #3B2418;
+
+}
+
+
+/* ==========================================
+   ESTILOS GENERALES DEL DOCUMENTO
+   ========================================== */
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: Arial, sans-serif;
+}
