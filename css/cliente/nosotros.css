@@ -1,0 +1,336 @@
+
+/* Seccion Principal */
+
+.nosotros-main {
+    width: 100%;
+    background-color: #FFF8ED;
+    color: #3B2418;
+}
+
+/* Seccion Encabezado imagen y text */
+
+.nosotros-encabezado {
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    background-image: url("../../img/nosotros/fondo-nosotros.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.nosotros-encabezado::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(59, 36, 24, 0.82),
+        rgba(59, 36, 24, 0.25)
+    );
+}
+
+/* Rectángulo blanco */
+
+.nosotros-rectangulo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 55%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.nosotros-encabezado-contenido {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+     color: var(--color-principal);
+     z-index: 2;
+}
+
+.nosotros-encabezado-contenido h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.nosotros-encabezado-contenido p {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 520px;
+}
+
+
+/* Nuestra historia */
+
+.nosotros-historia {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding: 90px 8%;
+}
+
+.historia-imagen {
+    flex: 1;
+}
+
+.historia-imagen img {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(59, 36, 24, 0.15);
+}
+
+.historia-contenido {
+    flex: 1;
+}
+
+.historia-contenido h2 {
+    color: #7A431F;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin-bottom: 22px;
+}
+
+.historia-contenido p {
+    color: #75685E;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+
+/* Seccion Linea de Tiempo */
+
+.nosotros-recorrido {
+    padding: 80px 8%;
+    background-color: #F4E8D5;
+}
+
+.recorrido-titulo {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 55px;
+}
+
+.recorrido-titulo h2 {
+    color: #7A431F;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.recorrido-titulo p {
+    color: #75685E;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.recorrido-linea {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    position: relative;
+}
+
+.recorrido-etapa {
+    text-align: center;
+    background-color: #FFF8ED;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 5px 16px rgba(59, 36, 24, 0.09);
+}
+
+.recorrido-etapa img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.recorrido-etapa h3 {
+    color: #B9652A;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.recorrido-etapa p {
+    color: #75685E;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Seccion Nuestra Esencia */
+
+.nosotros-esencia {
+    padding: 90px 8%;
+}
+
+.esencia-titulo {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.esencia-titulo h2 {
+    color: #7A431F;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.esencia-titulo p {
+    color: #75685E;
+    font-size: 16px;
+}
+
+.esencia-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.esencia-tarjeta {
+    text-align: center;
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(59, 36, 24, 0.09);
+}
+
+.esencia-tarjeta img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 22px;
+}
+
+.esencia-tarjeta h3 {
+    color: #7A431F;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.esencia-tarjeta p {
+    color: #75685E;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* Adaptación a tablet */
+
+@media (max-width: 900px) {
+
+    /* Nuestra historia */
+    .nosotros-historia {
+        flex-direction: column;
+        gap: 35px;
+        padding: 65px 5%;
+    }
+
+    .historia-imagen,
+    .historia-contenido {
+        width: 100%;
+    }
+
+    .historia-imagen img {
+        height: 350px;
+    }
+
+    /* Línea de tiempo */
+    .recorrido-linea {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Nuestra esencia */
+    .esencia-tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 600px) {
+
+    /* Encabezado */
+    .nosotros-encabezado {
+        min-height: 320px;
+        padding: 45px 7%;
+        background-position: center;
+    }
+
+    .nosotros-encabezado-contenido h1 {
+        font-size: 34px;
+    }
+
+    .nosotros-encabezado-contenido p {
+        font-size: 15px;
+    }
+
+    /* Nuestra historia */
+    .nosotros-historia {
+        flex-direction: column;
+        padding: 55px 7%;
+        gap: 30px;
+    }
+
+    .historia-imagen img {
+        height: 260px;
+    }
+
+    .historia-contenido h2,
+    .recorrido-titulo h2,
+    .esencia-titulo h2 {
+        font-size: 29px;
+    }
+
+    .historia-contenido p {
+        font-size: 15px;
+    }
+
+    /* Línea de tiempo */
+    .nosotros-recorrido {
+        padding: 60px 7%;
+    }
+
+    .recorrido-linea {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .recorrido-etapa img {
+        height: 200px;
+    }
+
+    /* Nuestra esencia */
+    .nosotros-esencia {
+        padding: 60px 7%;
+    }
+
+    .esencia-tarjetas {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .esencia-tarjeta img {
+        height: 200px;
+    }
+
+}
