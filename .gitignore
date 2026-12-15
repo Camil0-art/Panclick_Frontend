@@ -1,0 +1,28 @@
+# Variables de entorno y credenciales privadas
+.env
+.env.*
+!.env.example
+
+# Archivos de bases de datos
+*.sql
+*.dump
+
+# Dependencias
+node_modules/
+
+# Archivos temporales
+*.tmp
+*.log
+
+# Configuraciones locales
+.vscode/
+.idea/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Resultados temporales de pruebas
+test-results/
+playwright-report/
+coverage/
