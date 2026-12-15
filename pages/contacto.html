@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contacto | Panclick</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/cliente/contacto.css">
+
+    <!-- Iconos de Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+        </head>
+
+<body>
+
+    <!-- Encabezado reutilizable -->
+    <div id="app-header"></div>
+
+    <!-- Contenido principal de contacto -->
+    <main class="contacto-main">
+
+        <!-- 1. Banner principal de contacto -->
+        <section class="contacto-encabezado">
+
+            <!-- Imagen del banner -->
+    <img
+        src="../img/contacto/Imagen-contacto.png"
+        alt="Panadería Panclick"
+        class="contacto-encabezado-imagen">
+
+
+    <img src="../img/decoraciones/Rectangulo-blanco-izquierdo.png"
+         alt=""
+         class="contacto-rectangulo">
+
+            <div class="contacto-encabezado-contenido">
+
+                <span>CONTÁCTANOS</span>
+
+                <h1>Estamos aquí<br>para ti</h1>
+
+                <p>
+                    ¿Tienes dudas, quieres hacer un pedido especial
+                    o simplemente quieres decirnos hola?
+                    Escríbenos, estaremos encantados de ayudarte.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- 2. Contenido principal: canales de atención y formulario -->
+        <section class="contacto-contenido">
+
+            <!-- Columna izquierda: canales de atención -->
+            <div class="contacto-canales">
+
+                <h2>Nuestros canales<br>de atención</h2>
+
+                <!-- Teléfono y WhatsApp -->
+                <article class="contacto-canal">
+
+                    <div class="contacto-icono">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+
+                    <div class="contacto-canal-texto">
+
+                        <h3>Teléfono / WhatsApp</h3>
+
+                        <p>300 456 7890</p>
+
+                        <span>
+                            Lunes a sábado: 7:00 a. m. - 10:00 p. m.
+                        </span>
+
+                    </div>
+
+                </article>
+
+                <!-- Correo electrónico -->
+                <article class="contacto-canal">
+
+                    <div class="contacto-icono">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <div class="contacto-canal-texto">
+
+                        <h3>Correo electrónico</h3>
+
+                        <p>panclick@gmail.com</p>
+
+                        <span>
+                            Te responderemos lo antes posible.
+                        </span>
+
+                    </div>
+
+                </article>
+
+                <!-- Ubicación -->
+                <article class="contacto-canal">
+
+                    <div class="contacto-icono">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div class="contacto-canal-texto">
+
+                        <h3>Nuestra ubicación</h3>
+
+                        <p>Bucaramanga, Santander</p>
+
+                        <span>
+                            Visítanos y disfruta de nuestros productos.
+                        </span>
+
+                    </div>
+
+                </article>
+
+                <!-- Redes sociales -->
+                <div class="contacto-redes">
+
+                    <h3>Síguenos en nuestras redes</h3>
+
+                    <div class="contacto-redes-iconos">
+
+                        <a href="#" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+
+                        <a href="#" aria-label="TikTok">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="#" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Columna derecha: formulario para realizar pedidos -->
+            <div class="contacto-pedido">
+
+                <div class="contacto-pedido-texto">
+
+                    <span>REALIZA TU PEDIDO</span>
+
+                    <h2>Cuéntanos qué necesitas</h2>
+
+                    <p>
+                        Déjanos los datos para conocer los detalles
+                        de tu pedido. Si prefieres, puedes agregar
+                        productos desde nuestro catálogo.
+                    </p>
+
+                </div>
+
+                <form class="formulario-contacto" id="formulario-contacto">
+
+                    <!-- Nombre completo -->
+                    <div class="campo-contacto">
+
+                        <label for="nombre">Nombre completo *</label>
+
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            placeholder="Tu nombre"
+                            required>
+
+                    </div>
+
+                    <!-- Correo electrónico -->
+                    <div class="campo-contacto">
+
+                        <label for="correo">Correo electrónico *</label>
+
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            placeholder="tu@correo.com"
+                            required>
+
+                    </div>
+
+                    <!-- Teléfono -->
+                    <div class="campo-contacto">
+
+                        <label for="celular">Teléfono / WhatsApp *</label>
+
+                        <input
+                            type="tel"
+                            id="celular"
+                            name="celular"
+                            placeholder="Tu número de celular"
+                            required>
+
+                    </div>
+
+                    <!-- Fecha de entrega -->
+                    <div class="campo-contacto">
+
+                        <label for="fecha-entrega">Fecha de entrega (opcional)</label>
+
+                        <input
+                            type="date"
+                            id="fecha-entrega"
+                            name="fecha-entrega">
+
+                    </div>
+
+                    <!-- Detalles del pedido -->
+                    <div class="campo-contacto campo-contacto-completo">
+
+                        <label for="mensaje">Mensaje / Detalles del pedido *</label>
+
+                        <textarea
+                            id="mensaje"
+                            name="mensaje"
+                            rows="4"
+                            placeholder="Cuéntanos qué productos deseas, cantidades o requerimientos especiales..."
+                            required></textarea>
+
+                    </div>
+
+                    <!-- Invitación al catálogo -->
+                    <div class="contacto-agregar-productos">
+
+                        <div class="contacto-agregar-icono">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>¿Quieres agregar productos?</h3>
+
+                            <p>
+                                Visita nuestro catálogo de productos y agrégalos
+                                a tu carrito. Luego, regresa a este formulario
+                                para finalizar tu solicitud.
+                            </p>
+
+                            <a href="productos.html">
+                                Explorar productos
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Botón de envío -->
+                    <button type="submit" class="contacto-boton-enviar">
+                        Enviar mensaje
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Contenedor del footer reutilizable -->
+<div id="app-footer"></div>
+
+<!-- Inicialización de los componentes generales -->
+<script type="module" src="../js/app.js"></script>
+
+</body>
+
+</html>
